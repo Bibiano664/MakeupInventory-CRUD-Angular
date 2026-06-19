@@ -1,0 +1,25 @@
+@if (open) {
+  <button type="button" aria-label="Cerrar menú" class="fixed inset-0 z-30 bg-slate-950/40 lg:hidden" (click)="closeSidebar.emit()"></button>
+}
+
+<aside class="fixed inset-y-0 left-0 z-40 w-72 transform border-r border-pink-100 bg-white p-5 transition-transform duration-300 lg:translate-x-0" [class.-translate-x-full]="!open" [class.translate-x-0]="open">
+  <div class="mb-8 rounded-3xl bg-gradient-to-br from-pink-500 to-fuchsia-600 p-5 text-white shadow-lg shadow-pink-200">
+    <p class="text-xs font-bold uppercase tracking-[0.25em] text-pink-100">CRUD</p>
+    <h2 class="mt-2 text-2xl font-black">MakeupInventory</h2>
+    <p class="mt-2 text-sm text-pink-50">Inventario responsive de maquillaje.</p>
+  </div>
+
+  <nav class="space-y-2">
+    @for (item of menuItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="bg-pink-50 text-pink-700 ring-1 ring-pink-100"
+        (click)="closeSidebar.emit()"
+        class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold text-slate-600 transition hover:bg-pink-50 hover:text-pink-700"
+      >
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-sm">{{ item.icon }}</span>
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+</aside>

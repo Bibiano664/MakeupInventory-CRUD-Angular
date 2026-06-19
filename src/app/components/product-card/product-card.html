@@ -1,0 +1,46 @@
+<article class="group overflow-hidden rounded-3xl border border-pink-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+  <div class="relative h-44 overflow-hidden bg-pink-50">
+    <img [src]="product.imageUrl" [alt]="product.name" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+    <button
+      type="button"
+      (click)="favorite.emit(product.id)"
+      class="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-2 text-lg shadow-sm backdrop-blur hover:bg-pink-50"
+      [attr.aria-label]="product.favorite ? 'Quitar favorito' : 'Marcar favorito'"
+    >
+      {{ product.favorite ? '♥' : '♡' }}
+    </button>
+  </div>
+
+  <div class="space-y-4 p-5">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-pink-500">{{ product.brand }}</p>
+        <h3 class="mt-1 text-lg font-black text-slate-900">{{ product.name }}</h3>
+        <p class="text-sm text-slate-500">{{ product.category }} · {{ product.shade }}</p>
+      </div>
+      <span class="rounded-full px-3 py-1 text-xs font-bold ring-1" [class]="statusClass">{{ statusLabel }}</span>
+    </div>
+
+    <p class="line-clamp-2 text-sm leading-6 text-slate-600">{{ product.description }}</p>
+
+    <div class="grid grid-cols-3 gap-3 rounded-2xl bg-pink-50/70 p-3 text-center">
+      <div>
+        <p class="text-xs text-slate-500">Stock</p>
+        <p class="font-black text-slate-900">{{ product.stock }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-500">Mínimo</p>
+        <p class="font-black text-slate-900">{{ product.minStock }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-500">Precio</p>
+        <p class="font-black text-slate-900">${{ product.price }}</p>
+      </div>
+    </div>
+
+    <div class="flex gap-2">
+      <button type="button" (click)="edit.emit(product)" class="flex-1 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-700">Editar</button>
+      <button type="button" (click)="remove.emit(product.id)" class="rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-600 transition hover:bg-red-100">Eliminar</button>
+    </div>
+  </div>
+</article>

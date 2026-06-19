@@ -1,0 +1,40 @@
+<section class="space-y-6">
+  <div class="flex flex-col gap-4 rounded-3xl border border-pink-100 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="text-xs font-black uppercase tracking-[0.25em] text-pink-500">CRUD de productos</p>
+      <h2 class="mt-1 text-3xl font-black text-slate-900">Productos de maquillaje</h2>
+      <p class="text-sm text-slate-500">Agrega, edita, busca y elimina productos del inventario.</p>
+    </div>
+    <button type="button" (click)="openCreateForm()" class="rounded-2xl bg-pink-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-pink-200 transition hover:bg-pink-700">+ Nuevo producto</button>
+  </div>
+
+  <app-search-bar [query]="searchQuery" placeholder="Buscar por nombre, marca, categoría o tono..." (queryChange)="onSearchChange($event)"></app-search-bar>
+
+  @if (showForm) {
+    <app-product-form [product]="selectedProduct" (save)="saveProduct($event)" (cancel)="closeForm()"></app-product-form>
+  }
+
+  <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    @for (product of filteredProducts$ | async; track product.id) {
+      <app-product-card
+        [product]="product"
+        (edit)="openEditForm($event)"
+        (remove)="askDeleteProduct($event)"
+        (favorite)="toggleFavorite($event)"
+      ></app-product-card>
+    } @empty {
+      <div class="rounded-3xl border border-dashed border-pink-200 bg-white p-8 text-center md:col-span-2 xl:col-span-3">
+        <p class="text-lg font-black text-slate-900">No hay productos encontrados</p>
+        <p class="mt-2 text-sm text-slate-500">Intenta con otra búsqueda o agrega un producto nuevo.</p>
+      </div>
+    }
+  </div>
+
+  <app-confirm-dialog
+    [visible]="productIdToDelete !== null"
+    title="Eliminar producto"
+    message="Esta acción eliminará el producto del inventario. ¿Deseas continuar?"
+    (confirm)="confirmDelete()"
+    (close)="productIdToDelete = null"
+  ></app-confirm-dialog>
+</section>
